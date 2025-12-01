@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Terminal File Downloader</title>
+<style>
+
+body {
+    background-color: #0f0f0f;
+    color: #00ff00;
+    font-family: 'Courier New', monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    position: relative;
+}
+
+@keyframes scan {
+    0% { top: -100%; }
+    100% { top: 100%; }
+}
+.scanline {
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: rgba(0,255,0,0.2);
+    animation: scan 5s linear infinite;
+}
+
+
+h1 {
+    margin: 50px 0 30px 0;
+    font-size: 3em;
+    text-shadow: 0 0 10px #00ff00;
+}
+
+
+.download-box {
+    border: 2px solid #00ff00;
+    padding: 30px 50px;
+    border-radius: 10px;
+    background-color: rgba(0,0,0,0.6);
+    box-shadow: 0 0 20px #00ff00;
+    margin-bottom: 40px;
+    transition: 0.3s;
+}
+.download-box:hover {
+    box-shadow: 0 0 40px #00ff00;
+}
+
+
+button {
+    padding: 15px 40px;
+    background-color: #111;
+    color: #00ff00;
+    border: 1px solid #00ff00;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.2s;
+    border-radius: 5px;
+    text-transform: uppercase;
+}
+button:hover {
+    background-color: #00ff00;
+    color: #0f0f0f;
+}
+
+
+.file-list {
+    background-color: rgba(0,0,0,0.4);
+    border: 1px solid #00ff00;
+    padding: 20px;
+    border-radius: 8px;
+    width: 300px;
+    text-align: left;
+    box-shadow: 0 0 10px #00ff00;
+}
+.file-list li {
+    margin: 5px 0;
+}
+
+
+footer {
+    margin-top: auto;
+    padding-bottom: 20px;
+    font-size: 14px;
+    color: #888;
+}
+
+
+.cursor {
+    display: inline-block;
+    width: 10px;
+    background-color: #00ff00;
+    margin-left: 5px;
+    animation: blink 1s steps(2, start) infinite;
+}
+@keyframes blink {
+    0%, 50%, 100% { background-color: #00ff00; }
+    25%, 75% { background-color: transparent; }
+}
+</style>
+</head>
+<body>
+
+<div class="scanline"></div>
+
+<h1>Terminal File Downloader<span class="cursor"></span></h1>
+
+<div class="download-box">
+    <a href="Mistral.zip" download><button>Descargar Mistral.zip</button></a>
+</div>
+
+<div class="file-list">
+    <h3>Archivos disponibles:</h3>
+    <ul>
+        <li>Mistral.zip</li>
+    </ul>
+</div>
+
+<footer>Página creada con la IA Mistral</footer>
+
+</body>
+</html>
